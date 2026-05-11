@@ -1,0 +1,21 @@
+[package]
+name = "proofflow-arcium-mxe"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "On-chain Anchor program for the ProofFlow Arcium MXE (queue + callback)."
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "proofflow_arcium_mxe"
+
+[features]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+cpi = ["no-entrypoint"]
+default = []
+
+[dependencies]
+anchor-lang = { workspace = true }
+proofflow-encrypted-ixs = { path = "encrypted-ixs" }

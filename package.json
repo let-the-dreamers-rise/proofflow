@@ -1,0 +1,33 @@
+{
+  "name": "proofflow",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Stripe Capital for the rest of the world. Private revenue-based credit for emerging-market SMBs on Solana.",
+  "license": "Apache-2.0",
+  "packageManager": "pnpm@9.12.0",
+  "engines": {
+    "node": ">=20.10.0"
+  },
+  "scripts": {
+    "build": "pnpm -r --filter=./packages/* --filter=./apps/* --filter=./services/* build",
+    "dev:web": "pnpm --filter @proofflow/web dev",
+    "dev:api": "pnpm --filter @proofflow/api dev",
+    "dev": "pnpm run --parallel --filter @proofflow/web --filter @proofflow/api dev",
+    "anchor:build": "anchor build",
+    "anchor:test": "anchor test --skip-local-validator",
+    "anchor:deploy:devnet": "anchor deploy --provider.cluster devnet",
+    "arcium:build": "cd programs/arcium-mxe && arcium build",
+    "arcium:deploy:devnet": "cd programs/arcium-mxe && arcium deploy --cluster devnet",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "infra:up": "docker compose -f infra/docker-compose.yml up -d",
+    "infra:down": "docker compose -f infra/docker-compose.yml down"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "prettier": "^3.3.3",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.2"
+  }
+}

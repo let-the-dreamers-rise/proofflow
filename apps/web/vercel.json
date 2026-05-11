@@ -1,9 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
   "buildCommand": "cd ../.. && pnpm install --frozen-lockfile && pnpm --filter @proofflow/web build",
   "installCommand": "echo 'install handled by buildCommand'",
-  "outputDirectory": "apps/web/.next",
-  "framework": "nextjs",
-  "rootDirectory": "apps/web",
+  "outputDirectory": ".next",
   "regions": ["iad1"]
 }

@@ -7,6 +7,8 @@ import { useState } from 'react';
 import { Toaster } from 'sonner';
 import { CFG } from '@/lib/config';
 
+const PRIVY_APP_ID_RE = /^[a-z0-9]{20,}$/i;
+
 export function Providers({ children }: { children: React.ReactNode }) {
   const [client] = useState(
     () =>
@@ -17,9 +19,21 @@ export function Providers({ children }: { children: React.ReactNode }) {
       }),
   );
 
+  const privyId = CFG.privyAppId;
+  const privyEnabled = PRIVY_APP_ID_RE.test(privyId);
+
+  if (!privyEnabled) {
+    return (
+      <QueryClientProvider client={client}>
+        {children}
+        <Toaster richColors theme="dark" position="bottom-right" />
+      </QueryClientProvider>
+    );
+  }
+
   return (
     <PrivyProvider
-      appId={CFG.privyAppId || 'demo-fallback'}
+      appId={privyId}
       config={{
         loginMethods: ['email', 'sms', 'passkey', 'wallet'],
         appearance: {
